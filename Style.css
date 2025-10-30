@@ -1,0 +1,524 @@
+.error-msg {
+    color: #e53935;
+    background: rgba(229,57,53,0.08);
+    border-radius: 6px;
+    padding: 8px 0;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    text-align: center;
+    font-weight: 500;
+    display: block;
+}
+
+/* Estilos para el menú contextual */
+.context-menu {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.context-menu.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.context-menu-item {
+    font-size: 14px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.context-menu-item:hover {
+    background-color: rgba(123, 73, 194, 0.1);
+}
+
+/* Estilo para la línea de conexión */
+.connection-line {
+    transition: stroke-width 0.2s, filter 0.2s;
+}
+
+.connection-line:hover {
+    stroke-width: 3px;
+    filter: drop-shadow(0 0 8px #00ff00) !important;
+}
+.password-group {
+    position: relative;
+}
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+.password-wrapper input {
+    flex: 1;
+    padding-right: 38px;
+}
+.eye-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+    z-index: 2;
+}
+.eye-icon svg {
+    display: block;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 14px;
+}
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #181818;
+    color: #eee;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.login-bg {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.animated-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    background: linear-gradient(120deg, #181818 0%, #23243a 20%, #1a1a2e 40%, #2c2c54 60%, #22223b 80%, #111a2b 100%);
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease-in-out infinite;
+}
+
+.animated-bg.dark-bg {
+    background: linear-gradient(135deg, #181818 0%, #23243a 15%, #1a1a2e 30%, #22223b 45%, #2c2c54 60%, #0f2027 75%, #111a2b 100%);
+    background-size: 400% 400%;
+    animation: gradientMoveDark 16s ease-in-out infinite;
+}
+
+@keyframes gradientMoveDark {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.login-container {
+    background: #151515;
+    padding: 40px 32px 32px 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 24prgba(0,0,0,0.25);
+    min-width: 340px;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-right: 48px;
+    z-index: 1;
+}
+
+.logo {
+    font-size: 4rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #6ec1e4;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+h1{
+    text-align: center;
+    margin-bottom: 20 px;
+    font-weight: 500;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.login-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.login-btn {
+    width: 100%;
+    padding: 10px 0;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+.icon {
+    font-size: 1.3rem;
+    vertical-align: middle;
+    display: inline-block;
+}
+.login-btn.google {
+    background: #fff;
+    color: #222;
+    font-weight: 500;
+}
+.login-btn.apple {
+    background: #222;
+    color: #fff;
+    border: 1px solid #fff;
+}
+.login-btn.sso {
+    background: #6ec1e4;
+    color: #fff;
+}
+.login-btn.main {
+    background: #6ec1e4;
+    color: #fff;
+    font-weight: bold;
+    margin-top: 16px;
+}
+.login-btn.signup-btn {
+    background: #e53935;
+    color: #fff;
+    font-weight: bold;
+    margin-top: 16px;
+    border: none;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+.login-form label {
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+.login-form input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #181818;
+    color: #eee;
+    font-size: 1rem;
+}
+.login-form input:focus {
+    outline: 2px solid #6ec1e4;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.95rem;
+}
+.signup-link a {
+    color: #6ec1e4;
+    text-decoration: none;
+    font-weight: 500;
+}
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+.message-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+.custom-message {
+    color: #fff;
+    padding: 64px 54px;
+    border-radius: 28px;
+    font-size: 1.45rem;
+    max-width: 640px;
+    min-width: 400px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-left: 12px solid #fff;
+    animation: pulseCard 2.2s cubic-bezier(.6,-0.28,.74,.05) infinite;
+    box-shadow: 0 12px 40px rgba(212, 213, 216, 0.22);
+}
+.custom-message.blue-card {
+    background: linear-gradient(120deg, #6ec1e4 0%, #2050a0 100%);
+    box-shadow: 0 8px 32px rgba(30,80,200,0.18);
+}
+.custom-message.purple-card {
+    background: linear-gradient(120deg, #a259e6 0%, #4b206a 100%);
+    box-shadow: 0 8px 32px rgba(162,89,230,0.18);
+}
+.custom-message.red-card {
+    background: linear-gradient(120deg, #e53935 0%, #b71c1c 100%);
+    box-shadow: 0 8px 32px rgba(229,57,53,0.18);
+}
+.custom-message.green-card {
+    background: linear-gradient(120deg, #43e97b 0%, #38f9d7 100%);
+    box-shadow: 0 8px 32px rgba(67,233,123,0.18);
+}
+.custom-message.orange-card {
+    background: linear-gradient(120deg, #ff9800 0%, #ff5722 100%);
+    box-shadow: 0 8px 32px rgba(255,152,0,0.18);
+}
+.custom-message.yellow-card {
+    background: linear-gradient(120deg, #fff176 0%, #ffd600 100%);
+    box-shadow: 0 8px 32px rgba(255,241,118,0.18);
+}
+.custom-message.teal-card {
+    background: linear-gradient(120deg, #26c6da 0%, #009688 100%);
+    box-shadow: 0 8px 32px rgba(38,198,218,0.18);
+}
+.custom-message.gray-card {
+    background: linear-gradient(120deg, #757575 0%, #212121 100%);
+    box-shadow: 0 8px 32px rgba(117,117,117,0.18);
+}
+.custom-message.pink-card {
+    background: linear-gradient(120deg, #ec407a 0%, #ad1457 100%);
+    box-shadow: 0 8px 32px rgba(236,64,122,0.18);
+}
+.custom-message.brown-card {
+    background: linear-gradient(120deg, #8d6e63 0%, #4e342e 100%);
+    box-shadow: 0 8px 32px rgba(141,110,99,0.18);
+}
+.custom-message.cyan-card {
+    background: linear-gradient(120deg, #00bcd4 0%, #2196f3 100%);
+    box-shadow: 0 8px 32px rgba(0,188,212,0.18);
+}
+.custom-message.lime-card {
+    background: linear-gradient(120deg, #cddc39 0%, #aeea00 100%);
+    box-shadow: 0 8px 32px rgba(205,220,57,0.18);
+}
+.custom-message.gold-card {
+    background: linear-gradient(120deg, #ffd700 0%, #ffa000 100%);
+    box-shadow: 0 8px 32px rgba(255,215,0,0.18);
+}
+
+.custom-message.dark-card {
+    background: linear-gradient(120deg, #23243a 0%, #181818 100%);
+    box-shadow: 0 8px 32px rgba(30,30,30,0.28);
+}
+
+.custom-message.contrast-card {
+    background: linear-gradient(120deg, #23243a 0%, #6ec1e4 50%, #181818 100%);
+    box-shadow: 0 8px 32px rgba(110,193,228,0.18);
+}
+
+@keyframes pulseCard {
+    0% {
+        box-shadow: 0 8px 32px rgba(30,80,200,0.18);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 16px 48px rgba(30,80,200,0.28);
+        transform: scale(1.04);
+    }
+    100% {
+        box-shadow: 0 8px 32px rgba(30,80,200,0.18);
+        transform: scale(1);
+    }
+}
+
+/* Estilos para el canvas de automatización */
+#automationCanvas {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    background-color: #1a1a1a;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    overflow: hidden;
+}
+
+/* Estilos para los nodos */
+.node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: move;
+    user-select: none;
+    z-index: 2;
+    padding: 10px;
+    min-width: 100px;
+    transition: transform 0.2s ease;
+}
+
+.node:hover {
+    transform: scale(1.05);
+}
+
+.node-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border: 2px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.node.fixed .node-circle {
+    border-color: rgba(255,255,255,0.3);
+    box-shadow: 0 4px 15px rgba(255,255,255,0.15);
+}
+
+.node-icon {
+    font-size: 24px;
+    color: #fff;
+    opacity: 0.9;
+}
+
+.node-title {
+    font-size: 12px;
+    color: #fff;
+    margin-top: 8px;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.node-connector {
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.connection-point {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+}
+
+.connection-point:hover {
+    transform: scale(1.2);
+    background-color: rgba(255,255,255,0.3);
+}
+
+/* Posicionamiento de conectores */
+.node-connector.input {
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.node-connector.output {
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Tipos específicos de nodos */
+.node-type-chat .node-circle {
+    background: linear-gradient(135deg, #2962ff 0%, #1565c0 100%);
+}
+
+.node-type-memory .node-circle {
+    background: linear-gradient(135deg, #7b1fa2 0%, #4a148c 100%);
+}
+
+.node-type-calendar .node-circle {
+    background: linear-gradient(135deg, #0097a7 0%, #006064 100%);
+}
+
+/* Estilos para las conexiones */
+.connection-svg path {
+    transition: all 0.3s ease;
+}
+
+.connection-svg path:hover {
+    stroke: rgba(255,255,255,0.8);
+    stroke-dasharray: 4,2;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+}
+
+/* Menú contextual */
+.context-menu {
+    background: rgba(42,42,42,0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.context-menu-item {
+    color: rgba(255,255,255,0.9);
+    padding: 8px 16px;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.context-menu-item:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+.msg-icon {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+.msg-text {
+    font-weight: 500;
+    line-height: 1.4;
+}
+.msg-author {
+    font-size: 0.95rem;
+    color: #e3f0ff;
+    text-align: right;
+    margin-top: 8px;
+}

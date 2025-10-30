@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="Stylesheet" href="Style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAOGITOL</title>
+</head>
+<body>
+
+    <div class="login-bg">
+        <div class="animated-bg dark-bg"></div>
+        <div class="login-container">
+            <div class="logo">NAOGITOL </div>
+            <h2>Convertimos tu sueños en realidad</h2>
+            <h1>Bienvenido</h1>
+            <div class="login-options">
+                <a class="login-btn google" href="https://accounts.google.com/signin" target="_blank" rel="noopener">
+                    <span class="icon google-icon">
+                        <svg width="22" height="22" viewBox="0 0 48 48" style="vertical-align:middle">
+                            <g>
+                                <path fill="#4285F4" d="M24 9.5c3.54 0 6.7 1.22 9.19 3.22l6.85-6.85C35.44 2.36 29.97 0 24 0 14.61 0 6.27 5.48 1.98 13.44l8.44 6.56C12.6 13.09 17.87 9.5 24 9.5z"/>
+                                <path fill="#34A853" d="M46.09 24.55c0-1.64-.15-3.22-.43-4.75H24v9.02h12.44c-.54 2.91-2.18 5.38-4.65 7.04l7.23 5.62C43.99 37.36 46.09 31.44 46.09 24.55z"/>
+                                <path fill="#FBBC05" d="M10.42 28.44c-.62-1.85-.98-3.81-.98-5.94s.36-4.09.98-5.94l-8.44-6.56C.64 13.97 0 18.86 0 24s.64 10.03 1.98 14.06l8.44-6.56z"/>
+                                <path fill="#EA4335" d="M24 48c6.48 0 11.93-2.14 15.91-5.84l-7.23-5.62c-2.01 1.35-4.59 2.15-8.68 2.15-6.13 0-11.4-3.59-13.58-8.56l-8.44 6.56C6.27 42.52 14.61 48 24 48z"/>
+                                <path fill="none" d="M0 0h48v48H0z"/>
+                            </g>
+                        </svg>
+                    </span>
+                    Sign in with Google
+                </a>
+                <button class="login-btn apple"><span class="icon">&#xF8FF;</span> Sign in with Apple</button>
+                <button class="login-btn sso"><span class="icon">&#x1F512;</span> Sign in with SSO</button>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Email">
+                </div>
+                <div class="form-group password-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Password">
+                        <span class="eye-icon" id="togglePassword" tabindex="0" title="Mostrar/Ocultar contraseña">
+                            <svg id="eyeOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6ec1e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <svg id="eyeClosed" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6ec1e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.07 21.07 0 0 1 5.06-6.06M1 1l22 22"></path></svg>
+                        </span>
+                    </div>
+                </div>
+                <div id="error-msg" class="error-msg" style="display:none;"></div>
+                <button type="submit" id="main-action" class="login-btn main">Sign in</button>
+            </form>
+            <div class="signup-link">Don't have an account? <a href="#" id="signup-link">Sign up</a></div>
+        </div>
+        <div class="message-panel">
+            <div class="custom-message" id="custom-message">
+                <span class="msg-icon" id="msg-icon">💡</span>
+                <span class="msg-text" id="msg-text">La innovación de Naogital transforma tu experiencia digital. ¡Descubre una nueva dimensión!</span>
+                <div class="msg-author" id="msg-author">— Equipo Naogital</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Sign up toggle
+        const signupLink = document.getElementById('signup-link');
+        const mainActionBtn = document.getElementById('main-action');
+        let isSignup = false;
+        signupLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            isSignup = !isSignup;
+            if (isSignup) {
+                mainActionBtn.textContent = 'Sign up';
+                mainActionBtn.classList.add('signup-btn');
+                signupLink.textContent = 'Back to Sign in';
+            } else {
+                mainActionBtn.textContent = 'Sign in';
+                mainActionBtn.classList.remove('signup-btn');
+                signupLink.textContent = 'Sign up';
+            }
+        });
+
+        // Frases y colores para la tarjeta
+        const frases = [
+            {
+                texto: 'El éxito en los negocios comienza con una idea y el valor de ejecutarla.',
+                autor: '— Emprende Naogital',
+                icono: '💡',
+                color: 'blue-card'
+            },
+            {
+                texto: 'Fracasar es solo una oportunidad para comenzar de nuevo con más experiencia.',
+                autor: '— Emprende Naogital',
+                icono: '🔄',
+                color: 'purple-card'
+            },
+            {
+                texto: 'La perseverancia distingue a los emprendedores exitosos de los que se rinden.',
+                autor: '— Emprende Naogital',
+                icono: '🏆',
+                color: 'red-card'
+            },
+            {
+                texto: 'No esperes el momento perfecto, crea el momento y hazlo tuyo.',
+                autor: '— Emprende Naogital',
+                icono: '🚀',
+                color: 'green-card'
+            },
+            {
+                texto: 'La oscuridad también puede ser elegante y moderna.',
+                autor: '— Equipo Naogital',
+                icono: '🌑',
+                color: 'dark-card'
+            },
+            {
+                texto: 'El contraste impulsa la creatividad en ambientes digitales.',
+                autor: '— Equipo Naogital',
+                icono: '🎨',
+                color: 'contrast-card'
+            },
+            {
+                texto: 'La pasión por aprender es el motor del crecimiento.',
+                autor: '— Inspiración Naogital',
+                icono: '📚',
+                color: 'orange-card'
+            },
+            {
+                texto: 'Cada día es una nueva oportunidad para innovar.',
+                autor: '— Inspiración Naogital',
+                icono: '🌅',
+                color: 'yellow-card'
+            },
+            {
+                texto: 'La colaboración multiplica el talento.',
+                autor: '— Inspiración Naogital',
+                icono: '🤝',
+                color: 'teal-card'
+            },
+            {
+                texto: 'El cambio es la única constante en la tecnología.',
+                autor: '— Inspiración Naogital',
+                icono: '🔧',
+                color: 'gray-card'
+            },
+            {
+                texto: 'La creatividad es inteligencia divirtiéndose.',
+                autor: '— Inspiración Naogital',
+                icono: '🎈',
+                color: 'pink-card'
+            },
+            {
+                texto: 'El esfuerzo de hoy es el éxito de mañana.',
+                autor: '— Inspiración Naogital',
+                icono: '⏳',
+                color: 'brown-card'
+            },
+            {
+                texto: 'La tecnología conecta sueños y personas.',
+                autor: '— Inspiración Naogital',
+                icono: '🌐',
+                color: 'cyan-card'
+            },
+            {
+                texto: 'La curiosidad abre puertas a nuevas ideas.',
+                autor: '— Inspiración Naogital',
+                icono: '🔍',
+                color: 'lime-card'
+            },
+            {
+                texto: 'El futuro pertenece a quienes creen en sus proyectos.',
+                autor: '— Inspiración Naogital',
+                icono: '✨',
+                color: 'gold-card'
+            },
+            {
+                texto: 'Entre mas rapido pase la vida, mas dificil es disfrutarla. ',
+                autor: '- Angel Polo (betatester)',
+                icono: '🥀',
+                color: 'orange-card'
+            },
+            {
+                texto: 'disciplina, cosntancia y dedicación son las claves del exito empresarial.',
+                autor: '- Kiler Gutierrez (desarrollador)',
+                icono: '💪',
+                color: 'green-card'
+            },
+            {
+                texto: 'WHO ARE YOU?',
+                autor: '- luis Valderrama (desarrollador)',
+                icono: '⁉️',
+                color: 'gray-card'
+            },
+            {
+                texto: 'a veces lo mas simple, es lo mas lindo.',
+                autor: '- Gabi Sierra (diseñadora)',
+                icono: '🤖',
+                color: 'pink-card'
+            }
+        ];
+        let idx = 0;
+        const msgText = document.getElementById('msg-text');
+        const msgAuthor = document.getElementById('msg-author');
+        const msgIcon = document.getElementById('msg-icon');
+        const customMessage = document.getElementById('custom-message');
+
+        function updateCard() {
+            const frase = frases[idx];
+            msgText.textContent = frase.texto;
+            msgAuthor.textContent = frase.autor;
+            msgIcon.textContent = frase.icono;
+            customMessage.className = 'custom-message ' + frase.color;
+            idx = (idx + 1) % frases.length;
+        }
+        setInterval(updateCard, 5000);
+        // Inicializa el color y frase
+        updateCard();
+        // Mostrar/Ocultar contraseña
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+        const eyeOpen = document.getElementById('eyeOpen');
+        const eyeClosed = document.getElementById('eyeClosed');
+        togglePassword.addEventListener('click', function() {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            eyeOpen.style.display = isHidden ? 'none' : '';
+            eyeClosed.style.display = isHidden ? '' : 'none';
+        });
+        togglePassword.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                togglePassword.click();
+            }
+        });
+
+        // Validación y redirección
+        const loginForm = document.getElementById('loginForm');
+        const errorMsg = document.getElementById('error-msg');
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            if (!email || !password) {
+                errorMsg.textContent = 'Por favor, completa ambos campos.';
+                errorMsg.style.display = 'block';
+            } else {
+                errorMsg.style.display = 'none';
+                window.location.href = 'RegistroEmprendedores.html';
+            }
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>

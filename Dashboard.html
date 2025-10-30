@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Naogital</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="DashboardStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.botpress.cloud/webchat/v1/inject.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar/Menu -->
+        <nav class="sidebar">
+            <div class="logo">NAOGITOL</div>
+            <ul class="menu">
+                <li class="active" data-section="resumen">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Resumen</span>
+                </li>
+                <li data-section="perfil">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </li>
+                <li data-section="ventas">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Análisis de Ventas</span>
+                </li>
+                <li data-section="automatizaciones">
+                    <i class="fas fa-cogs"></i>
+                    <span>Automatizaciones</span>
+                </li>
+                <li data-section="redes">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Redes Sociales</span>
+                </li>
+                <li data-section="chat">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat Asistente</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+                <div class="header-profile">
+                    <span>Hola, <span id="headerUserName"></span></span>
+                    <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Foto de perfil">
+                </div>
+            </header>
+
+            <!-- Resumen Section -->
+            <section id="resumen" class="content-section active">
+                <h2>Resumen del Negocio</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background-color: #27AE60;"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="summary-text">
+                            <h3>Ventas Totales</h3>
+                            <p>$1,250.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background-color: #2980B9;"><i class="fas fa-users"></i></div>
+                        <div class="summary-text">
+                            <h3>Nuevos Clientes</h3>
+                            <p>82</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background-color: #F39C12;"><i class="fas fa-tasks"></i></div>
+                        <div class="summary-text">
+                            <h3>Tareas Pendientes</h3>
+                            <p>5</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon" style="background-color: #8E44AD;"><i class="fas fa-robot"></i></div>
+                        <div class="summary-text">
+                            <h3>Automatizaciones</h3>
+                            <p>3 Activas</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Perfil Section -->
+            <section id="perfil" class="content-section">
+                <h2>Perfil del Emprendedor</h2>
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Foto de perfil" class="profile-pic">
+                        <div class="profile-name">
+                            <h3 id="profileFullName"></h3>
+                            <p id="profileEmail"></p>
+                        </div>
+                    </div>
+                    <div class="profile-grid">
+                        <div class="profile-info-box">
+                            <h4><i class="fas fa-user-circle"></i> Info Personal</h4>
+                            <p><strong>Edad:</strong> <span id="profileAge"></span></p>
+                            <p><strong>Teléfono:</strong> <span id="profilePhone"></span></p>
+                            <p><strong>Ciudad:</strong> <span id="profileCity"></span></p>
+                        </div>
+                        <div class="profile-info-box">
+                            <h4><i class="fas fa-briefcase"></i> Emprendimiento</h4>
+                            <p><strong>Proyecto:</strong> <span id="profileProjectName"></span></p>
+                            <p><strong>Tipo:</strong> <span id="profileProjectType"></span></p>
+                            <p><strong>Público:</strong> <span id="profileTargetAudience"></span></p>
+                        </div>
+                        <div class="profile-info-box full-width">
+                            <h4><i class="fas fa-lightbulb"></i> Detalles del Proyecto</h4>
+                            <p><strong>Origen de la Idea:</strong> <span id="profileIdeaOrigin"></span></p>
+                            <p><strong>Objetivo Principal:</strong> <span id="profileMainGoal"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ventas Section -->
+            <section id="ventas" class="content-section">
+                <h2>Análisis de Ventas</h2>
+                <div class="sales-grid">
+                    <div class="chart-card main-chart">
+                        <div class="chart-header">
+                            <h3>Rendimiento de Ventas</h3>
+                            <div class="chart-filters">
+                                <button class="filter-btn active" data-range="week">Semana</button>
+                                <button class="filter-btn" data-range="month">Mes</button>
+                                <button class="filter-btn" data-range="year">Año</button>
+                            </div>
+                        </div>
+                        <div class="sales-chart-container">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="kpi-and-donut-grid">
+                        <div class="chart-card kpi-card">
+                            <h4>Ingresos Totales</h4>
+                            <p>$1,250.00</p>
+                            <span class="kpi-growth positive">+15%</span>
+                        </div>
+                         <div class="chart-card kpi-card">
+                            <h4>Venta Promedio</h4>
+                            <p>$45.50</p>
+                            <span class="kpi-growth negative">-2%</span>
+                        </div>
+                        <div class="chart-card donut-chart">
+                            <h4>Fuentes de Venta</h4>
+                            <canvas id="salesSourceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Automatizaciones Section -->
+            <section id="automatizaciones" class="content-section">
+                <h2>Automatizaciones</h2>
+                <div class="automation-container">
+                    <div class="automation-canvas-wrapper">
+                        <div class="automation-canvas" id="automation-canvas">
+                            <!-- Start Here -->
+                            <div class="start-here-node">
+                                <h4>Start here!</h4>
+                                <div class="video-placeholder">
+                                    <i class="fab fa-youtube"></i>
+                                </div>
+                            </div>
+
+                            <!-- Workflow Nodes -->
+                            <div class="automation-node" id="node-1" style="left: 350px; top: 150px;">
+                                <img src="https://cdn.worldvectorlogo.com/logos/gmail-icon.svg" alt="Gmail">
+                                <span>New Email Trigger</span>
+                                <div class="node-port-out"></div>
+                            </div>
+                            <div class="automation-node" id="node-2" style="left: 550px; top: 150px;">
+                                <i class="fas fa-robot"></i>
+                                <span>Email Classification...</span>
+                                <div class="node-port-in"></div>
+                                <div class="node-port-out model-port"></div>
+                                <div class="node-port-out tool-port"></div>
+                            </div>
+                            <div class="automation-node small-node" id="node-3" style="left: 500px; top: 300px;">
+                                <img src="https://cdn.worldvectorlogo.com/logos/openai-2.svg" alt="OpenAI">
+                                <span>Model</span>
+                                <div class="node-port-in"></div>
+                            </div>
+                            <div class="automation-node small-node" id="node-4" style="left: 620px; top: 300px;">
+                                <img src="https://cdn.worldvectorlogo.com/logos/gmail-icon.svg" alt="Gmail">
+                                <span>Add Label</span>
+                                <div class="node-port-in"></div>
+                            </div>
+                            <div class="automation-node small-node" id="node-5" style="left: 740px; top: 300px;">
+                                <img src="https://cdn.worldvectorlogo.com/logos/gmail-icon.svg" alt="Gmail">
+                                <span>Get all Labels</span>
+                                <div class="node-port-in"></div>
+                            </div>
+                            <svg class="connector-canvas" id="connector-canvas"></svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Redes Section -->
+            <section id="redes" class="content-section">
+                <h2>Redes Sociales</h2>
+                <div class="social-media-grid">
+                    <div class="social-card">
+                        <i class="fab fa-facebook-f social-icon" style="color: #1877F2;"></i>
+                        <h3>Facebook</h3>
+                        <p class="social-status disconnected">Desconectado</p>
+                        <button class="connect-btn">Conectar</button>
+                    </div>
+                    <div class="social-card">
+                        <i class="fab fa-instagram social-icon" style="color: #E4405F;"></i>
+                        <h3>Instagram</h3>
+                        <p class="social-status connected">Conectado</p>
+                        <button class="connect-btn" disabled>Conectado</button>
+                    </div>
+                    <div class="social-card">
+                        <i class="fab fa-twitter social-icon" style="color: #1DA1F2;"></i>
+                        <h3>Twitter</h3>
+                        <p class="social-status disconnected">Desconectado</p>
+                        <button class="connect-btn">Conectar</button>
+                    </div>
+                    <div class="social-card">
+                        <i class="fab fa-linkedin-in social-icon" style="color: #0A66C2;"></i>
+                        <h3>LinkedIn</h3>
+                        <p class="social-status disconnected">Desconectado</p>
+                        <button class="connect-btn">Conectar</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chat" class="content-section">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>Chat Asistente</h2>
+                        <div class="chat-model">
+                            <span class="model-label">Asistente</span>
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message assistant">
+                            <div class="message-content">
+                                <p>¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <textarea class="chat-input" placeholder="Escribe un mensaje aquí..." rows="1"></textarea>
+                            <button class="chat-send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Chatbot -->
+        <div id="botpress-webchat" class="chatbot-container"></div>
+    </div>
+
+    <script src="DashboardScript.js"></script>
+</body>
+</html>
